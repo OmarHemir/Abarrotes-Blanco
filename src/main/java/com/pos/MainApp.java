@@ -1,6 +1,7 @@
 package com.pos;
 
-import com.pos.modelo.GestorPOS;
+import java.io.IOException;
+
 import com.pos.util.InicializadorBD;
 
 import javafx.application.Application;
@@ -11,24 +12,46 @@ import javafx.stage.Stage;
 
 public class MainApp extends Application {
 
+    private static Stage primaryStage;
+
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage) {
+        primaryStage = stage;
         InicializadorBD.inicializarTodo();
-
-        Parent root = FXMLLoader.load(getClass().getResource("/vistas/MainView.fxml"));
-        Scene scene = new Scene(root, 1220, 740);
-        scene.getStylesheets().add(getClass().getResource("/estilos/estilos.css").toExternalForm());
-
-        stage.setTitle("Abarrotes Blanco - Sistema Punto de Venta");
-        stage.setScene(scene);
-        stage.setMinWidth(1024);
-        stage.setMinHeight(680);
-        stage.show();
+        mostrarLogin();
     }
 
-    @Override
-    public void stop() {
-        GestorPOS.getInstancia().cerrar();
+    public static void mostrarLogin() {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/vistas/LoginView.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 420, 460);
+            primaryStage.setTitle("Abarrotes Blanco - Inicio de Sesion");
+            primaryStage.setResizable(false);
+            primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void mostrarVentanaPrincipal() {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/vistas/MainView.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 1200, 720);
+            if (MainApp.class.getResource("/estilos/estilos.css") != null) {
+                scene.getStylesheets().add(MainApp.class.getResource("/estilos/estilos.css").toExternalForm());
+            }
+            primaryStage.setTitle("Abarrotes Blanco - Sistema Punto de Venta");
+            primaryStage.setResizable(true);
+            primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {
