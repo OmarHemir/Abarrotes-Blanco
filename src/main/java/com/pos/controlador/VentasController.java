@@ -1,12 +1,16 @@
 package com.pos.controlador;
 
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.FileOutputStream;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.lowagie.text.Document;
+import com.lowagie.text.FontFactory;
+import com.lowagie.text.PageSize;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfWriter;
 import com.pos.modelo.GestorPOS;
 import com.pos.modelo.entidades.DetalleVenta;
 import com.pos.modelo.entidades.Producto;
@@ -28,7 +32,7 @@ import javafx.scene.text.Font;
 public class VentasController {
 
     private static final double TASA_IVA = 0.16;
-    private static final String RUTA_TICKETS = "datos/tickets";
+    private static final String RUTA_TICKETS = "reportes";
 
     @FXML private TextField txtBuscarProducto;
     @FXML private TextField txtCantidad;
@@ -303,12 +307,17 @@ public class VentasController {
         if (!dir.exists()) {
             dir.mkdirs();
         }
-        File archivo = new File(dir, "TICKET_" + folio + ".txt");
-        try (FileWriter fw = new FileWriter(archivo)) {
-            fw.write(contenido);
+        File archivo = new File(dir, "TICKET_" + folio + ".pdf");
+        Document documento = new Document(PageSize.A6, 20, 20, 20, 20);
+        try {
+            PdfWriter.getInstance(documento, new FileOutputStream(archivo));
+            documento.open();
+            com.lowagie.text.Font fuenteTicket = FontFactory.getFont(FontFactory.COURIER, 8);
+            documento.add(new Paragraph(contenido, fuenteTicket));
+            documento.close();
             return archivo.getPath();
-        } catch (IOException e) {
-            System.err.println("No se pudo guardar ticket: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("No se pudo guardar ticket PDF: " + e.getMessage());
             return "";
         }
     }
@@ -316,7 +325,7 @@ public class VentasController {
     private void mostrarTicketDialog(String folio, String ticket, String rutaArchivo) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle("Venta Registrada - " + folio);
-        alerta.setHeaderText(rutaArchivo.isEmpty() ? "Ticket generado" : "Ticket guardado en: " + rutaArchivo);
+        alerta.setHeaderText(rutaArchivo.isEmpty() ? "Ticket generado" : "Ticket PDF guardado en: " + rutaArchivo);
 
         TextArea area = new TextArea(ticket);
         area.setEditable(false);
