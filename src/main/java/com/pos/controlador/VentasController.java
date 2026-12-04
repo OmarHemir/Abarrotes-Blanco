@@ -58,6 +58,7 @@ public class VentasController {
     private final ObservableList<DetalleVenta> listaCarrito = FXCollections.observableArrayList();
 
     private double totalActual = 0.0;
+    private int contadorTemporal = 1;
 
     @FXML
     public void initialize() {
@@ -168,17 +169,20 @@ public class VentasController {
             return;
         }
 
-        DetalleVenta nuevo = new DetalleVenta(0, 0, prod.getId(), prod.getCodigo(), prod.getNombre(), cantidad, prod.getPrecioVenta());
+        DetalleVenta nuevo = new DetalleVenta(contadorTemporal++, 0, prod.getId(), prod.getCodigo(), prod.getNombre(), cantidad, prod.getPrecioVenta());
         listaCarrito.add(nuevo);
+        tblCarrito.refresh();
         txtCantidad.setText("1");
         recalcularTotales();
     }
 
     @FXML
     public void quitarDelCarrito() {
-        DetalleVenta seleccionado = tblCarrito.getSelectionModel().getSelectedItem();
-        if (seleccionado != null) {
-            listaCarrito.remove(seleccionado);
+        int indice = tblCarrito.getSelectionModel().getSelectedIndex();
+        if (indice >= 0 && indice < listaCarrito.size()) {
+            listaCarrito.remove(indice);
+            tblCarrito.getSelectionModel().clearSelection();
+            tblCarrito.refresh();
             recalcularTotales();
         }
     }
@@ -186,6 +190,8 @@ public class VentasController {
     @FXML
     public void vaciarCarrito() {
         listaCarrito.clear();
+        tblCarrito.getSelectionModel().clearSelection();
+        tblCarrito.refresh();
         txtDescuento.setText("0.00");
         txtPagoCon.clear();
         recalcularTotales();
@@ -194,7 +200,7 @@ public class VentasController {
     private void recalcularTotales() {
         double subtotal = 0.0;
         for (DetalleVenta item : listaCarrito) {
-            subtotal += item.getSubtotal();
+            subtotal += item.getCantidad() * item.getPrecioUnitario();
         }
         subtotal = redondear(subtotal);
 
