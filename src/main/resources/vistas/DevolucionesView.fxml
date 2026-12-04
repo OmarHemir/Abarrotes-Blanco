@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="940.0" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.controlador.DevolucionesController">
+    <center>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets right="12.0" />
+            </BorderPane.margin>
+            <children>
+                <VBox spacing="6.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;"
+                               text="1. Seleccione una Venta" />
+                        <TableView fx:id="tblVentas" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colVtaFolio" prefWidth="120.0" text="Folio" />
+                                <TableColumn fx:id="colVtaFecha" prefWidth="140.0" text="Fecha" />
+                                <TableColumn fx:id="colVtaTotal" prefWidth="85.0" text="Total" />
+                                <TableColumn fx:id="colVtaEstado" prefWidth="125.0" text="Estado" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;"
+                               text="2. Detalle de Productos de la Venta" />
+                        <TableView fx:id="tblDetalleVenta" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colDetCodigo" prefWidth="80.0" text="Codigo" />
+                                <TableColumn fx:id="colDetNombre" prefWidth="195.0" text="Producto" />
+                                <TableColumn fx:id="colDetCantidad" prefWidth="60.0" text="Cant." />
+                                <TableColumn fx:id="colDetPrecio" prefWidth="70.0" text="P. Unit" />
+                                <TableColumn fx:id="colDetSubtotal" prefWidth="75.0" text="Subtotal" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+    <right>
+        <VBox prefWidth="400.0" spacing="12.0" BorderPane.alignment="CENTER">
+            <children>
+                <VBox spacing="10.0" styleClass="card">
+                    <children>
+                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;"
+                               text="3. Procesar Devolucion" />
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="26.0" />
+                                <RowConstraints minHeight="28.0" />
+                                <RowConstraints minHeight="28.0" />
+                                <RowConstraints minHeight="28.0" />
+                            </rowConstraints>
+                            <children>
+                                <Label text="Venta seleccionada:" GridPane.rowIndex="0" />
+                                <Label fx:id="lblFolioSeleccionado" style="-fx-font-weight: bold;" text="Ninguna" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Tipo devolucion:" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTipoDevolucion" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Cantidad (parcial):" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtCantidadDevolver" promptText="Solo para parcial" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Motivo:" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtMotivo" promptText="Producto danado, cambio, etc." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                        </GridPane>
+                        <Button maxWidth="Infinity" onAction="#procesarDevolucion" styleClass="btn-peligro" text="Registrar Devolucion y Reingresar Stock" />
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;"
+                               text="Historial de Devoluciones" />
+                        <Separator />
+                        <TableView fx:id="tblDevoluciones" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colDevFolio" prefWidth="105.0" text="Folio" />
+                                <TableColumn fx:id="colDevTipo" prefWidth="70.0" text="Tipo" />
+                                <TableColumn fx:id="colDevTotal" prefWidth="70.0" text="Total" />
+                                <TableColumn fx:id="colDevMotivo" prefWidth="125.0" text="Motivo" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </right>
+</BorderPane>

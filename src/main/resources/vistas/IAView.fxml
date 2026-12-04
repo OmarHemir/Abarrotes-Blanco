@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="940.0" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.controlador.IAController">
+    <top>
+        <VBox spacing="10.0" styleClass="card" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="12.0" />
+            </BorderPane.margin>
+            <children>
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;"
+                       text="Asistente Inteligente de Inventario y Ventas" />
+                <Label text="Seleccione un analisis rapido o escriba una pregunta directa sobre el negocio." />
+                <HBox spacing="8.0">
+                    <children>
+                        <Button onAction="#accionDiagnostico" styleClass="btn-primario" text="Diagnostico General" />
+                        <Button onAction="#accionResurtido" styleClass="btn-peligro" text="Sugerir Resurtido" />
+                        <Button onAction="#accionMasVendidos" styleClass="btn-exito" text="Top Mas Vendidos" />
+                        <Button onAction="#accionRentabilidad" styleClass="btn-secundario" text="Rentabilidad" />
+                        <Button onAction="#limpiarHistorial" styleClass="btn-secundario" text="Limpiar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10.0" styleClass="card" BorderPane.alignment="CENTER">
+            <children>
+                <TextArea fx:id="txtConversacion" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px;" />
+                <HBox spacing="8.0">
+                    <children>
+                        <TextField fx:id="txtPregunta" onAction="#enviarPregunta"
+                                   promptText="Escriba su pregunta (ej. Que productos necesito resurtir? o Coca-Cola)..."
+                                   HBox.hgrow="ALWAYS" />
+                        <Button onAction="#enviarPregunta" styleClass="btn-primario" text="Consultar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

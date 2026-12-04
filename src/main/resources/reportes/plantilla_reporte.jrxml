@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="plantilla_reporte" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <parameter name="TITULO_REPORTE" class="java.lang.String"/>
+    <parameter name="SUBTITULO_REPORTE" class="java.lang.String"/>
+    <parameter name="FECHA_GENERACION" class="java.lang.String"/>
+    <parameter name="RUTA_LOGO" class="java.lang.String"/>
+    <parameter name="H1" class="java.lang.String"/>
+    <parameter name="H2" class="java.lang.String"/>
+    <parameter name="H3" class="java.lang.String"/>
+    <parameter name="H4" class="java.lang.String"/>
+    <parameter name="H5" class="java.lang.String"/>
+    <parameter name="RESUMEN_PIE" class="java.lang.String"/>
+
+    <field name="col1" class="java.lang.String"/>
+    <field name="col2" class="java.lang.String"/>
+    <field name="col3" class="java.lang.String"/>
+    <field name="col4" class="java.lang.String"/>
+    <field name="col5" class="java.lang.String"/>
+
+    <title>
+        <band height="82">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="72" backcolor="#1B4F72"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <image onErrorType="Blank">
+                <reportElement x="8" y="8" width="150" height="45"/>
+                <imageExpression><![CDATA[$P{RUTA_LOGO}]]></imageExpression>
+            </image>
+            <textField>
+                <reportElement x="170" y="8" width="375" height="24" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{TITULO_REPORTE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="170" y="32" width="375" height="16" forecolor="#D6EAF8"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{SUBTITULO_REPORTE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="170" y="50" width="375" height="14" forecolor="#F1C40F"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Generado: " + $P{FECHA_GENERACION}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="22" backcolor="#2874A6"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="4" y="2" width="85" height="18" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{H1}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="92" y="2" width="185" height="18" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{H2}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="280" y="2" width="105" height="18" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{H3}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="388" y="2" width="80" height="18" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{H4}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="472" y="2" width="79" height="18" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{H5}]]></textFieldExpression>
+            </textField>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField isBlankWhenNull="true">
+                <reportElement x="4" y="2" width="85" height="16"/>
+                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{col1}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="92" y="2" width="185" height="16"/>
+                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{col2}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="280" y="2" width="105" height="16"/>
+                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{col3}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="388" y="2" width="80" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{col4}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="472" y="2" width="79" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{col5}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="19" width="555" height="1" forecolor="#E5E8E8"/>
+            </line>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="26">
+            <textField>
+                <reportElement x="0" y="6" width="420" height="16"/>
+                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{RESUMEN_PIE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="430" y="6" width="125" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>

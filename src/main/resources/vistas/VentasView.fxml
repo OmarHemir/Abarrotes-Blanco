@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="940.0" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.controlador.VentasController">
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets right="12.0" />
+            </BorderPane.margin>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="card">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscarProducto" promptText="Codigo (AB-0001) o nombre..." HBox.hgrow="ALWAYS" />
+                        <Label text="Cant:" />
+                        <TextField fx:id="txtCantidad" prefWidth="60.0" text="1" />
+                        <Button onAction="#agregarSeleccionadoAlCarrito" styleClass="btn-primario" text="Agregar" />
+                    </children>
+                </HBox>
+                <VBox spacing="6.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #1b4f72;" text="Catalogo disponible (doble clic para agregar)" />
+                        <TableView fx:id="tblCatalogo" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCatCodigo" prefWidth="80.0" text="Codigo" />
+                                <TableColumn fx:id="colCatNombre" prefWidth="220.0" text="Producto" />
+                                <TableColumn fx:id="colCatPrecio" prefWidth="75.0" text="Precio" />
+                                <TableColumn fx:id="colCatStock" prefWidth="60.0" text="Stock" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+    <right>
+        <VBox prefWidth="440.0" spacing="10.0" styleClass="card" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <children>
+                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;" text="Carrito de Compra" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#quitarDelCarrito" styleClass="btn-secundario" text="Quitar" />
+                        <Button onAction="#vaciarCarrito" styleClass="btn-peligro" text="Vaciar" />
+                    </children>
+                </HBox>
+                <TableView fx:id="tblCarrito" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCarCodigo" prefWidth="72.0" text="Codigo" />
+                        <TableColumn fx:id="colCarNombre" prefWidth="155.0" text="Producto" />
+                        <TableColumn fx:id="colCarCantidad" prefWidth="52.0" text="Cant." />
+                        <TableColumn fx:id="colCarPrecio" prefWidth="65.0" text="P. Unit" />
+                        <TableColumn fx:id="colCarSubtotal" prefWidth="72.0" text="Subtotal" />
+                    </columns>
+                </TableView>
+                <Separator />
+                <GridPane hgap="10.0" vgap="6.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="24.0" />
+                        <RowConstraints minHeight="28.0" />
+                        <RowConstraints minHeight="24.0" />
+                        <RowConstraints minHeight="30.0" />
+                        <RowConstraints minHeight="28.0" />
+                        <RowConstraints minHeight="24.0" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Subtotal:" GridPane.rowIndex="0" />
+                        <Label fx:id="lblSubtotal" style="-fx-font-weight: bold;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Descuento ($):" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescuento" promptText="0.00" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="IVA (16%):" GridPane.rowIndex="2" />
+                        <Label fx:id="lblImpuesto" style="-fx-font-weight: bold;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1b4f72;" text="TOTAL:" GridPane.rowIndex="3" />
+                        <Label fx:id="lblTotal" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e8449;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Pago con ($):" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtPagoCon" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label text="Cambio:" GridPane.rowIndex="5" />
+                        <Label fx:id="lblCambio" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    </children>
+                </GridPane>
+                <Button maxWidth="Infinity" onAction="#cobrarVenta" styleClass="btn-exito" text="Cobrar y Generar Ticket" />
+            </children>
+        </VBox>
+    </right>
+</BorderPane>

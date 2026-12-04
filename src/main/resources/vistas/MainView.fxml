@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.controlador.MainController">
+    <left>
+        <VBox prefWidth="230.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fx:id="imgLogo" fitHeight="56.0" fitWidth="198.0" preserveRatio="true" />
+                <Label styleClass="sidebar-titulo" text="Abarrotes Blanco" />
+                <Label styleClass="sidebar-subtitulo" text="Punto de Venta e Inventario" />
+                <Separator opacity="0.25">
+                    <VBox.margin>
+                        <Insets bottom="6.0" top="6.0" />
+                    </VBox.margin>
+                </Separator>
+                <Button fx:id="btnInicio" maxWidth="Infinity" onAction="#abrirInicio" styleClass="nav-btn" text="Inicio" />
+                <Button fx:id="btnVentas" maxWidth="Infinity" onAction="#abrirVentas" styleClass="nav-btn" text="Punto de Venta" />
+                <Button fx:id="btnProductos" maxWidth="Infinity" onAction="#abrirProductos" styleClass="nav-btn" text="Productos" />
+                <Button fx:id="btnInventario" maxWidth="Infinity" onAction="#abrirInventario" styleClass="nav-btn" text="Inventario" />
+                <Button fx:id="btnDevoluciones" maxWidth="Infinity" onAction="#abrirDevoluciones" styleClass="nav-btn" text="Devoluciones" />
+                <Button fx:id="btnReportes" maxWidth="Infinity" onAction="#abrirReportes" styleClass="nav-btn" text="Reportes" />
+                <Button fx:id="btnIA" maxWidth="Infinity" onAction="#abrirIA" styleClass="nav-btn" text="Asistente IA" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Label fx:id="lblEstadoBD" styleClass="sidebar-subtitulo" text="BD: Conectada" />
+            </children>
+        </VBox>
+    </left>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="topbar" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="lblTituloSeccion" styleClass="topbar-titulo" text="Panel Principal" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblFechaHora" text="" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="contenedorCentral" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>
