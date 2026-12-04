@@ -1,6 +1,7 @@
 package com.pos.controlador;
 
 import java.io.File;
+import java.net.URL;
 
 import com.pos.MainApp;
 import com.pos.modelo.GestorUsuarios;
@@ -26,9 +27,18 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        File logo = new File(InicializadorBD.RUTA_LOGO);
-        if (logo.exists()) {
-            imgLogo.setImage(new Image(logo.toURI().toString()));
+        cargarLogo();
+    }
+
+    private void cargarLogo() {
+        URL logoPersonalizado = getClass().getResource("/imagenes/logo.png");
+        if (logoPersonalizado != null) {
+            imgLogo.setImage(new Image(logoPersonalizado.toExternalForm()));
+            return;
+        }
+        File logoGenerado = new File(InicializadorBD.RUTA_LOGO);
+        if (logoGenerado.exists()) {
+            imgLogo.setImage(new Image(logoGenerado.toURI().toString()));
         }
     }
 

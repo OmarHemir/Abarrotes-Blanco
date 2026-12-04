@@ -13,19 +13,32 @@
 
 <BorderPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.controlador.MainController">
-    <left>
-        <VBox prefWidth="220.0" spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="96.0" spacing="18.0" styleClass="topbar" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="16.0" left="14.0" right="14.0" top="18.0" />
+                <Insets bottom="12.0" left="24.0" right="24.0" top="12.0" />
             </padding>
             <children>
-                <ImageView fx:id="imgLogo" fitHeight="56.0" fitWidth="190.0" preserveRatio="true" />
-                <Label styleClass="sidebar-titulo" text="Abarrotes Blanco" />
-                <Label styleClass="sidebar-subtitulo" text="Punto de Venta e Inventario" />
-                <Separator />
-
+                <StackPane style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-padding: 6 14 6 14;">
+                    <children>
+                        <ImageView fx:id="imgLogo" fitHeight="56.0" fitWidth="140.0" preserveRatio="true" />
+                    </children>
+                </StackPane>
+                <Label style="-fx-font-size: 28px;" styleClass="topbar-marca" text="Abarrotes Blanco" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblTituloModulo" styleClass="topbar-titulo" text="Inicio" />
+                <Label fx:id="lblFecha" styleClass="topbar-fecha" text="" />
+            </children>
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="215.0" spacing="10.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="18.0" left="14.0" right="14.0" top="20.0" />
+            </padding>
+            <children>
                 <Button fx:id="btnInicio" maxWidth="Infinity" onAction="#irInicio" styleClass="nav-btn" text="Inicio" />
-                <Button fx:id="btnVentas" maxWidth="Infinity" onAction="#irVentas" styleClass="nav-btn" text="Punto de Venta" />
+                <Button fx:id="btnVentas" maxWidth="Infinity" onAction="#irVentas" styleClass="nav-btn" text="Ventas" />
                 <Button fx:id="btnProductos" maxWidth="Infinity" onAction="#irProductos" styleClass="nav-btn" text="Productos" />
                 <Button fx:id="btnInventario" maxWidth="Infinity" onAction="#irInventario" styleClass="nav-btn" text="Inventario" />
                 <Button fx:id="btnDevoluciones" maxWidth="Infinity" onAction="#irDevoluciones" styleClass="nav-btn" text="Devoluciones" />
@@ -34,28 +47,16 @@
 
                 <Region VBox.vgrow="ALWAYS" />
                 <Separator />
-                <Label fx:id="lblUsuarioActivo" style="-fx-text-fill: #d6eaf8; -fx-font-size: 12px; -fx-font-weight: bold;"
+                <Label fx:id="lblUsuarioActivo" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-font-weight: bold;"
                        text="Usuario" wrapText="true" />
                 <Button maxWidth="Infinity" onAction="#cerrarSesion" styleClass="btn-peligro" text="Cerrar Sesion" />
             </children>
         </VBox>
     </left>
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="topbar" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
-            </padding>
-            <children>
-                <Label fx:id="lblTituloModulo" styleClass="topbar-titulo" text="Panel Principal" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblFecha" styleClass="topbar-fecha" text="" />
-            </children>
-        </HBox>
-    </top>
     <center>
         <StackPane fx:id="contenedorCentral" styleClass="contenido-principal" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
         </StackPane>
     </center>

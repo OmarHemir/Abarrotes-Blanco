@@ -23,33 +23,44 @@
     <field name="col5" class="java.lang.String"/>
 
     <title>
-        <band height="82">
-            <rectangle>
-                <reportElement x="0" y="0" width="555" height="72" backcolor="#1B4F72"/>
+        <band height="86">
+            <rectangle radius="6">
+                <reportElement x="0" y="0" width="555" height="76" backcolor="#0F172A"/>
                 <graphicElement><pen lineWidth="0.0"/></graphicElement>
             </rectangle>
-            <image onErrorType="Blank">
-                <reportElement x="8" y="8" width="150" height="45"/>
-                <imageExpression><![CDATA[$P{RUTA_LOGO}]]></imageExpression>
+            <rectangle radius="8">
+                <reportElement x="12" y="10" width="84" height="56" backcolor="#FFFFFF"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+                <reportElement x="16" y="14" width="76" height="48"/>
+                <imageExpression><![CDATA["imagenes/logo.png"]]></imageExpression>
             </image>
+            <staticText>
+                <reportElement x="106" y="24" width="165" height="28" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Abarrotes Blanco]]></text>
+            </staticText>
             <textField>
-                <reportElement x="170" y="8" width="375" height="24" forecolor="#FFFFFF"/>
+                <reportElement x="275" y="10" width="268" height="22" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
-                    <font size="14" isBold="true"/>
+                    <font size="13" isBold="true"/>
                 </textElement>
                 <textFieldExpression><![CDATA[$P{TITULO_REPORTE}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="170" y="32" width="375" height="16" forecolor="#D6EAF8"/>
+                <reportElement x="275" y="34" width="268" height="16" forecolor="#CBD5E1"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
-                    <font size="10"/>
+                    <font size="9"/>
                 </textElement>
                 <textFieldExpression><![CDATA[$P{SUBTITULO_REPORTE}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="170" y="50" width="375" height="14" forecolor="#F1C40F"/>
+                <reportElement x="275" y="52" width="268" height="14" forecolor="#94A3B8"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
-                    <font size="9"/>
+                    <font size="8"/>
                 </textElement>
                 <textFieldExpression><![CDATA["Generado: " + $P{FECHA_GENERACION}]]></textFieldExpression>
             </textField>
@@ -57,33 +68,33 @@
     </title>
 
     <columnHeader>
-        <band height="24">
-            <rectangle>
-                <reportElement x="0" y="0" width="555" height="22" backcolor="#2874A6"/>
+        <band height="26">
+            <rectangle radius="4">
+                <reportElement x="0" y="0" width="555" height="24" backcolor="#2563EB"/>
                 <graphicElement><pen lineWidth="0.0"/></graphicElement>
             </rectangle>
             <textField>
-                <reportElement x="4" y="2" width="85" height="18" forecolor="#FFFFFF"/>
+                <reportElement x="6" y="3" width="83" height="18" forecolor="#FFFFFF"/>
                 <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{H1}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="92" y="2" width="185" height="18" forecolor="#FFFFFF"/>
+                <reportElement x="92" y="3" width="185" height="18" forecolor="#FFFFFF"/>
                 <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{H2}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="280" y="2" width="105" height="18" forecolor="#FFFFFF"/>
+                <reportElement x="280" y="3" width="105" height="18" forecolor="#FFFFFF"/>
                 <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{H3}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="388" y="2" width="80" height="18" forecolor="#FFFFFF"/>
+                <reportElement x="388" y="3" width="80" height="18" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{H4}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="472" y="2" width="79" height="18" forecolor="#FFFFFF"/>
+                <reportElement x="472" y="3" width="77" height="18" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{H5}]]></textFieldExpression>
             </textField>
@@ -93,45 +104,48 @@
     <detail>
         <band height="20">
             <textField isBlankWhenNull="true">
-                <reportElement x="4" y="2" width="85" height="16"/>
+                <reportElement x="6" y="2" width="83" height="16" forecolor="#0F172A"/>
                 <textElement verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{col1}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="92" y="2" width="185" height="16"/>
+                <reportElement x="92" y="2" width="185" height="16" forecolor="#0F172A"/>
                 <textElement verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{col2}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="280" y="2" width="105" height="16"/>
+                <reportElement x="280" y="2" width="105" height="16" forecolor="#334155"/>
                 <textElement verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{col3}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="388" y="2" width="80" height="16"/>
+                <reportElement x="388" y="2" width="80" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{col4}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="472" y="2" width="79" height="16"/>
+                <reportElement x="472" y="2" width="77" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{col5}]]></textFieldExpression>
             </textField>
             <line>
-                <reportElement x="0" y="19" width="555" height="1" forecolor="#E5E8E8"/>
+                <reportElement x="0" y="19" width="555" height="1" forecolor="#E2E8F0"/>
             </line>
         </band>
     </detail>
 
     <pageFooter>
         <band height="26">
+            <line>
+                <reportElement x="0" y="2" width="555" height="1" forecolor="#CBD5E1"/>
+            </line>
             <textField>
-                <reportElement x="0" y="6" width="420" height="16"/>
+                <reportElement x="0" y="6" width="420" height="16" forecolor="#334155"/>
                 <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{RESUMEN_PIE}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="430" y="6" width="125" height="16"/>
+                <reportElement x="430" y="6" width="125" height="16" forecolor="#64748B"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
             </textField>
