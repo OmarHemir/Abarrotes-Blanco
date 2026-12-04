@@ -95,6 +95,7 @@ public class InicializadorBD {
 
         try {
             crearTablas(conn);
+            poblarUsuariosIniciales(conn);
             if (!tieneProductos(conn)) {
                 poblarCatalogo(conn);
                 System.out.println("Base de datos creada con exito: 20 categorias, 40 subcategorias, 420 productos y 420 imagenes.");
@@ -118,7 +119,8 @@ public class InicializadorBD {
             "CREATE TABLE Ventas (id_venta COUNTER PRIMARY KEY, folio VARCHAR(30), fecha VARCHAR(30), subtotal DOUBLE, descuento DOUBLE, impuesto DOUBLE, total DOUBLE, estado VARCHAR(20))",
             "CREATE TABLE DetalleVentas (id_detalle COUNTER PRIMARY KEY, id_venta INTEGER, id_producto INTEGER, cantidad INTEGER, precio_unitario DOUBLE, subtotal DOUBLE)",
             "CREATE TABLE Devoluciones (id_devolucion COUNTER PRIMARY KEY, id_venta INTEGER, fecha VARCHAR(30), tipo VARCHAR(20), motivo VARCHAR(200), total_devuelto DOUBLE)",
-            "CREATE TABLE DetalleDevoluciones (id_det_dev COUNTER PRIMARY KEY, id_devolucion INTEGER, id_producto INTEGER, cantidad INTEGER, subtotal DOUBLE)"
+            "CREATE TABLE DetalleDevoluciones (id_det_dev COUNTER PRIMARY KEY, id_devolucion INTEGER, id_producto INTEGER, cantidad INTEGER, subtotal DOUBLE)",
+            "CREATE TABLE Usuarios (id_usuario COUNTER PRIMARY KEY, username VARCHAR(50), password_hash VARCHAR(64), nombre_completo VARCHAR(120), rol VARCHAR(20), activo INTEGER)"
         };
 
         try (Statement st = conn.createStatement()) {
@@ -134,6 +136,31 @@ public class InicializadorBD {
             }
         }
         System.out.println("Tablas verificadas/creadas correctamente.");
+    }
+
+    private static void poblarUsuariosIniciales(Connection conn) throws SQLException {
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM Usuarios")) {
+            if (rs.next() && rs.getInt(1) > 0) {
+                return;
+            }
+        }
+
+        String sql = "INSERT INTO Usuarios (username, password_hash, nombre_completo, rol, activo) VALUES (?, ?, ?, ?, 1)";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, "admin");
+            ps.setString(2, SeguridadUtil.encriptarSHA256("admin123"));
+            ps.setString(3, "Administrador General");
+            ps.setString(4, "ADMINISTRADOR");
+            ps.executeUpdate();
+
+            ps.setString(1, "cajero");
+            ps.setString(2, SeguridadUtil.encriptarSHA256("cajero123"));
+            ps.setString(3, "Cajero Turno Matutino");
+            ps.setString(4, "CAJERO");
+            ps.executeUpdate();
+        }
+        System.out.println("Usuarios iniciales creados (admin / cajero).");
     }
 
     private static boolean tieneProductos(Connection conn) throws SQLException {
